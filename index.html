@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FALTÔMETRO</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero-orb hero-orb-one"></div>
+      <div class="hero-orb hero-orb-two"></div>
+
+      <div class="hero-content">
+        <div class="brand-block">
+          <div class="brand-row">
+            <img class="logo" src="assets/logo-faltometro.png" alt="Logo do Faltômetro" />
+            <div>
+              <p class="eyebrow">Controle acadêmico de frequência</p>
+              <h1>FALTÔMETRO</h1>
+            </div>
+          </div>
+          <p class="subtitle">Cadastre suas cadeiras, registre faltas por dia/turno e acompanhe seu risco real até o limite de 25%.</p>
+
+          <div class="risk-legend" aria-label="Legenda de risco por percentual de faltas">
+            <span class="legend-pill green">0–10%</span>
+            <span class="legend-pill yellow">10–15%</span>
+            <span class="legend-pill orange">15–20%</span>
+            <span class="legend-pill red">20–24%</span>
+            <span class="legend-pill locked">25% = proibido</span>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <span class="hero-card-label">Regra ativa</span>
+          <strong>75%</strong>
+          <small>presença mínima obrigatória</small>
+          <div class="hero-card-line"></div>
+          <small>Faltas permitidas sempre arredondadas para baixo.</small>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel form-panel">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">Nova cadeira</p>
+            <h2>Cadastrar disciplina</h2>
+          </div>
+          <button id="clearAllBtn" class="ghost-btn compact" type="button">Limpar tudo</button>
+        </div>
+
+        <form id="subjectForm" class="subject-form">
+          <label>
+            Nome da cadeira
+            <input id="subjectName" type="text" placeholder="Ex: Cardiologia" required />
+          </label>
+
+          <label>
+            Número total de aulas/créditos no semestre
+            <input id="totalClasses" type="number" min="1" step="1" placeholder="Ex: 68" required />
+          </label>
+
+          <label>
+            Créditos/aulas que já faltei
+            <input id="missedClasses" type="number" min="0" step="1" placeholder="Ex: 4" value="0" required />
+          </label>
+
+          <div class="schedule-block">
+            <div class="schedule-header">
+              <h3>Grade semanal</h3>
+              <p>Preencha quantos créditos/aulas você tem em cada turno. Isso cria os botões automáticos de falta.</p>
+            </div>
+            <div class="schedule-grid" id="scheduleGrid"></div>
+          </div>
+
+          <button class="primary-btn" type="submit">Adicionar cadeira</button>
+        </form>
+      </section>
+
+      <section class="dashboard" id="dashboard"></section>
+    </main>
+  </div>
+
+  <template id="subjectCardTemplate">
+    <article class="subject-card">
+      <div class="card-top">
+        <div>
+          <p class="card-kicker">Cadeira</p>
+          <h3 class="subject-title"></h3>
+        </div>
+        <button class="delete-btn" type="button" title="Excluir cadeira">×</button>
+      </div>
+
+      <div class="danger-banner hidden"></div>
+
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span class="risk-label"></span>
+          <strong class="absence-percent"></strong>
+        </div>
+        <div class="progress-track" aria-label="Barra de progresso de faltas até 25%">
+          <div class="progress-fill"></div>
+          <span class="tick tick-10"></span>
+          <span class="tick tick-15"></span>
+          <span class="tick tick-20"></span>
+        </div>
+        <div class="progress-scale">
+          <span>0%</span><span>10%</span><span>15%</span><span>20%</span><span>25%</span>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat">
+          <span>Total do semestre</span>
+          <strong class="total-value"></strong>
+        </div>
+        <div class="stat">
+          <span>Faltas usadas</span>
+          <strong class="missed-value"></strong>
+        </div>
+        <div class="stat">
+          <span>Máximo real</span>
+          <strong class="allowed-value"></strong>
+        </div>
+        <div class="stat important-stat">
+          <span>Ainda pode faltar</span>
+          <strong class="remaining-value"></strong>
+        </div>
+      </div>
+
+      <div class="absence-actions">
+        <div class="subsection-title">
+          <h4>Registrar falta por turno</h4>
+          <p>O botão soma automaticamente os créditos daquele dia/turno.</p>
+        </div>
+        <div class="absence-buttons"></div>
+        <button class="undo-btn ghost-btn" type="button">Desfazer última falta</button>
+      </div>
+
+
+
+      <details class="schedule-details">
+        <summary>Ver grade semanal</summary>
+        <div class="mini-schedule"></div>
+      </details>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
